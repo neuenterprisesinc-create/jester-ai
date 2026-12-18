@@ -1,7 +1,7 @@
 {
  "name": "jester-pdf",
- "version": "0.18.2",
- "description": "Teaches Claude to read, fill, edit, comment on and redact PDFs open in Jester PDF, the Windows PDF editor, when Jester's AI tools are already available.",
+ "version": "0.18.3",
+ "description": "Teaches Claude to work with PDFs through Jester PDF's AI tools, when they are already available: read, find, fill forms, edit text, comment, redact, organize, merge, split and extract pages, compress, export to Word, Excel, PowerPoint or text, convert to PDF, OCR scans, compare versions, and add watermarks, headers and footers or Bates numbers.",
  "termsOfServiceUrl": "https://jesterpdf.com/terms.html",
  "author": {
   "name": "NeuEnterprises, Inc."
@@ -15,6 +15,15 @@
   "fill pdf form",
   "edit pdf",
   "redact",
+  "merge pdf",
+  "split pdf",
+  "compress pdf",
+  "pdf to word",
+  "convert to pdf",
+  "ocr",
+  "compare pdf",
+  "watermark",
+  "bates numbering",
   "windows"
  ]
 }
