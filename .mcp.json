@@ -1,0 +1,10 @@
+{
+ "mcpServers": {
+  "jester": {
+   "command": "${LOCALAPPDATA}\\Programs\\jester\\Jester.exe",
+   "args": [
+    "--mcp"
+   ]
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.neuenterprisesinc-create/jester",
+  "title": "Jester PDF",
+  "description": "Read, fill, edit, sign, redact, merge, split, compress, OCR and compare PDFs with Jester PDF on Windows.",
+  "version": "0.18.0",
+  "websiteUrl": "https://jesterpdf.com/ai-apps.html",
+  "repository": {
+    "url": "https://github.com/neuenterprisesinc-create/jester-ai",
+    "source": "github"
+  }
+}
