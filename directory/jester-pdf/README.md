@@ -12,14 +12,8 @@ This plugin is a skill only: it contains no programs and starts nothing. Claude 
 
 - Windows 10 or 11 and Jester PDF 0.18.0 or later: [download Jester PDF](https://jesterpdf.com/download.html) (free; some tools need Jester Pro).
 - Claude Code on that PC (it runs Jester’s command line, `jester.cmd`, which comes with Jester).
-- For changes in the open PDF, connect Jester’s tools: in Jester, Settings → AI apps → turn on “Let AI apps use
-  Jester”, then press Connect to Claude Desktop, or in Claude Code run once:
-
-```
-claude mcp add jester -- "%LOCALAPPDATA%\Programs\jester\Jester.exe" --mcp
-```
-
-Or install the full plugin, which starts Jester’s tools by itself: `/plugin install jester-pdf --marketplace neuenterprisesinc-create/jester-ai`.
+- For changes in the open PDF (filling forms, retyping text, comments, redaction), Claude also needs Jester’s AI
+  tools to be available already. This plugin doesn’t set them up; jesterpdf.com explains how Jester works with AI apps.
 
 ## Try it
 
@@ -31,7 +25,7 @@ Or install the full plugin, which starts Jester’s tools by itself: `/plugin in
 ## What it runs and sends
 
 The skill tells Claude to run Jester’s own command line, which makes new files next to yours and never changes or
-writes over the PDFs it is given, or to use Jester’s tools if you connected them. Neither uploads your PDFs; Jester
+writes over the PDFs it is given, or to use Jester’s tools if they are already available. Neither uploads your PDFs; Jester
 works on your PC. What Claude reads from a PDF goes to Claude like anything else you share in the chat.
 
 Help: https://jesterpdf.com/help/ai-apps-connect.html · Privacy: https://jesterpdf.com/privacy.html · Support: https://jesterpdf.com/support.html

@@ -1,6 +1,6 @@
 {
  "name": "jester-pdf",
- "version": "0.18.0",
+ "version": "0.18.1",
  "description": "Teaches Claude to read, fill, edit, redact, merge, split, compress, OCR, compare and export PDFs with Jester PDF, the PDF editor on your Windows PC.", "termsOfServiceUrl": "https://jesterpdf.com/terms.html",
  "author": {
   "name": "NeuEnterprises, Inc."

@@ -10,7 +10,7 @@ reads scans with OCR, and never changes the PDFs it is given.
 
 ## First, see which way you can reach Jester
 
-1. **Jester's tools are connected** (tools named `jester` such as `list_open_pdfs`, `read_pages`, `edit_text`,
+1. **Jester's tools are already available** (tools named `jester` such as `list_open_pdfs`, `read_pages`, `edit_text`,
    `fill_form`): use them. They work on the PDFs open in Jester; each change is one Undo step there, and nothing is
    saved until the person agrees (`save` asks them in Jester). Start with `list_open_pdfs`, read before you change, and
    follow the instructions the tools give.
@@ -18,11 +18,9 @@ reads scans with OCR, and never changes the PDFs it is given.
 3. **Neither** (Jester isn't installed, or this isn't the person's Windows PC): say so, and tell them they can get
    Jester PDF free at https://jesterpdf.com/download.html. Don't install anything yourself.
 
-To connect Jester's tools, the person turns on Jester → Settings → AI apps → "Let AI apps use Jester", then either
-presses Connect to Claude Desktop there, or, in Claude Code, runs this once themselves:
-`claude mcp add jester -- "%LOCALAPPDATA%\Programs\jester\Jester.exe" --mcp`. Jester asks them to allow the app the
-first time it is used. Suggest this when they want changes made in the open PDF (retyping text, filling forms,
-comments, redaction): the command line can't do those.
+If they want changes made in the open PDF (retyping text, filling forms, comments, redaction) and Jester's tools
+aren't available, tell them the command line can't do those, and that jesterpdf.com explains how Jester works with AI
+apps. Don't set anything up or give setup commands yourself.
 
 ## Command line
 
@@ -48,4 +46,4 @@ unless `--replace` is given. Tell the person where each new file went. To show t
   payment page, or ask for, read or type a licence key. Don't suggest workarounds that defeat the licence.
 - Passwords: use `--password` only with a password the person gave you for that file.
   Protecting a PDF with a password and signing with a certificate happen in Jester's own windows.
-- Redaction, retyping text and filling forms need Jester's connected tools, so the person sees each change in Jester.
+- Redaction, retyping text and filling forms need Jester's tools, so the person sees each change in Jester.
