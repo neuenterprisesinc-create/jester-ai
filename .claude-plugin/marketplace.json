@@ -9,7 +9,7 @@
    "name": "jester-pdf",
    "source": "./",
    "description": "Work on PDFs with Jester PDF on your Windows PC: read, fill, edit, sign, redact, merge, split, OCR and compare.",
-   "version": "0.18.0"
+   "version": "0.18.1"
   }
  ]
 }
