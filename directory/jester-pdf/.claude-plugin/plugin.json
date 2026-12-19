@@ -1,6 +1,6 @@
 {
  "name": "jester-pdf",
- "version": "0.18.4",
+ "version": "0.21.0",
  "description": "Teaches Claude to work with PDFs through Jester PDF's AI tools, when they are already available: read, find, fill forms, edit text, comment, redact, organize, merge, split and extract pages, compress, export to Word, Excel, PowerPoint or text, convert to PDF, OCR scans, compare versions, and add watermarks, headers and footers or Bates numbers.",
  "termsOfServiceUrl": "https://jesterpdf.com/terms.html",
  "author": {
@@ -24,6 +24,7 @@
   "compare pdf",
   "watermark",
   "bates numbering",
-  "windows"
+  "windows",
+  "mac"
  ]
 }
