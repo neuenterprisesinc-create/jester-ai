@@ -17,6 +17,27 @@ Some tools need Jester Pro.
 This plugin is a skill only. It contains no programs, runs nothing, installs nothing and sets nothing up. If Jester's
 tools aren't available, the skill does nothing beyond telling you so.
 
+## What Jester PDF can do
+
+These are features of the Jester PDF app itself, from jesterpdf.com. Some of them, like printing, are things you do
+in Jester, not things Claude does.
+
+- **Edit text:** retype words in place, in the PDF's own font where it can, and whole paragraphs reflow as lines re-wrap.
+- **Print:** Sharp mode sends text, lines and shapes to the printer as vectors, so small text stays crisp.
+- **Comment and fill:** highlight, sticky notes, text boxes, drawing and stamps; fill forms and sign with your own
+  signature.
+- **Pages:** merge, split, extract, reorder and rotate pages, and compress a PDF.
+- **Scans:** make a scanned PDF searchable with OCR (English for now).
+- **Convert:** export to Word, Excel, PowerPoint, text or pictures, and make PDFs from pictures.
+- **Passwords:** protect a PDF with a password, or remove one.
+- **Undo and Versions:** every change can be undone, and Jester keeps earlier versions of a file.
+
+**Jester Free and Jester Pro.** Jester Free covers reading, comments, filling and signing, page tools, text and
+picture editing, OCR, compress, passwords, Versions, printing and exports. Jester Pro adds certificate signatures,
+compare (a blackline report of what changed), redaction, Bates numbers, headers and footers, watermarks, preparing
+forms, replace all, making PDFs from Office files and web pages, PDF/A, and Pro tools for AI apps. Pro is a one-time
+purchase with no subscription, and one licence covers up to 3 devices. Jester runs on Windows 10 and 11.
+
 ## Try it
 
 - "What does the lease open in Jester say about the deposit? Give page numbers."
