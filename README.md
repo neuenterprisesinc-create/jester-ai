@@ -7,7 +7,7 @@ say so. Your PDFs are not uploaded by Jester; Claude reads only what it asks for
 
 ## What you need
 
-- Windows 10 or 11 and Jester 0.18.0 or later: [download Jester PDF](https://jesterpdf.com/download.html) (free; some tools need Jester Pro).
+- Windows 10 or 11 and Jester 0.18.1 or later: [download Jester PDF](https://jesterpdf.com/download.html) (free; some tools need Jester Pro).
 - In Jester: Settings → AI apps → turn on “Let AI apps use Jester”. The first time Claude uses Jester, Jester asks you to allow it.
 - Claude Code or Cowork with this plugin, or Claude Desktop (Jester → Settings → AI apps → Connect to Claude Desktop).
 

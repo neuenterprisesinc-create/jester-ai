@@ -1,6 +1,6 @@
 {
  "name": "jester-pdf",
- "version": "0.18.0",
+ "version": "0.18.1",
  "description": "Read, fill, edit, sign, redact, merge, split, compress, OCR, compare and convert PDFs with Jester PDF, the PDF editor on your Windows PC. Every change can be undone and nothing is saved without you.",
  "author": {
   "name": "NeuEnterprises, Inc."
@@ -17,5 +17,10 @@
   "merge pdf",
   "ocr",
   "windows"
- ]
+ ],
+ "displayName": "Jester PDF",
+ "documentationUrl": "https://jesterpdf.com/ai-apps.html",
+ "supportUrl": "https://jesterpdf.com/support.html",
+ "privacyPolicyUrl": "https://jesterpdf.com/privacy.html",
+ "termsOfServiceUrl": "https://jesterpdf.com/terms.html"
 }
