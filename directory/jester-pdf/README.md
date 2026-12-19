@@ -1,7 +1,7 @@
 # Jester PDF skill for Claude
 
-This plugin teaches Claude how to work well with **Jester PDF** (Jester for short), a PDF editor for Windows, when
-Jester's AI tools are already available to Claude. With them, Claude can:
+This plugin teaches Claude how to work well with **Jester PDF** (Jester for short), a PDF editor for Windows and Mac,
+when Jester's AI tools are already available to Claude. With them, Claude can:
 
 - read PDFs, find words in them, and check form fields, comments and signatures
 - fill forms, retype words in place, highlight and add notes
@@ -17,6 +17,13 @@ Some tools need Jester Pro.
 This plugin is a skill only. It contains no programs, runs nothing, installs nothing and sets nothing up. If Jester's
 tools aren't available, the skill does nothing beyond telling you so.
 
+## A full Help guide, built in and free
+
+Jester PDF Free comes with a complete Help guide inside the app: more than 150 how-to articles and answers covering
+every feature. Press the ? button or F1 and type a few words, and the answer appears as you type. Show me points to the
+button you need, Export guide as PDF saves the whole guide, and it all works offline. There's nothing extra to buy and
+no website to search.
+
 ## What Jester PDF can do
 
 These are features of the Jester PDF app itself, from jesterpdf.com. Some of them, like printing, are things you do
@@ -28,15 +35,22 @@ in Jester, not things Claude does.
   signature.
 - **Pages:** merge, split, extract, reorder and rotate pages, and compress a PDF.
 - **Scans:** make a scanned PDF searchable with OCR (English for now).
-- **Convert:** export to Word, Excel, PowerPoint, text or pictures, and make PDFs from pictures.
+- **Headers and footers:** add page numbers, dates and text to the top or bottom of every page.
+- **Convert:** export to Word, Excel, PowerPoint, text or pictures, and make PDFs from pictures and from Word, Excel,
+  CSV or text files.
 - **Passwords:** protect a PDF with a password, or remove one.
 - **Undo and Versions:** every change can be undone, and Jester keeps earlier versions of a file.
 
 **Jester Free and Jester Pro.** Jester Free covers reading, comments, filling and signing, page tools, text and
-picture editing, OCR, compress, passwords, Versions, printing and exports. Jester Pro adds certificate signatures,
-compare (a blackline report of what changed), redaction, Bates numbers, headers and footers, watermarks, preparing
-forms, replace all, making PDFs from Office files and web pages, PDF/A, and Pro tools for AI apps. Pro is a one-time
-purchase with no subscription, and one licence covers up to 3 devices. Jester runs on Windows 10 and 11.
+picture editing, headers and footers, OCR, compress, passwords, making PDFs from Office files, Versions, printing,
+exports and the full built-in Help guide. Jester Pro adds certificate signatures, compare (a blackline report of what
+changed), redaction, Bates numbers, watermarks, preparing forms, replace all, making PDFs from web pages, PDF/A, the AI
+Assistant and Pro tools for AI apps. Pro is a one-time purchase with no subscription, and one licence covers up to 3
+devices.
+
+**Where it runs.** Windows 10 and 11, and Macs with macOS 13 or later (Apple silicon and Intel). The Mac version isn't
+signed by Apple yet, so the first time you open it, macOS asks you to allow it in System Settings → Privacy & Security
+(Open Anyway).
 
 ## Try it
 
@@ -48,7 +62,7 @@ purchase with no subscription, and one licence covers up to 3 devices. Jester ru
 
 ## What it sends
 
-The skill sends nothing anywhere. Jester works on your PC. What Claude reads from a PDF goes to Claude like anything
+The skill sends nothing anywhere. Jester works on your computer. What Claude reads from a PDF goes to Claude like anything
 else you share in the chat.
 
 Privacy: https://jesterpdf.com/privacy.html · Support: https://jesterpdf.com/support.html
