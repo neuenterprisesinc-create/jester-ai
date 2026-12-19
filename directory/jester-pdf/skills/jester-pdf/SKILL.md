@@ -5,7 +5,7 @@ description: How to use Jester PDF's tools well, when they are already available
 
 # Working with PDFs in Jester PDF
 
-Jester PDF (Jester for short) is a Windows PDF editor. This skill applies only when Jester's tools (such as
+Jester PDF (Jester for short) is a PDF editor for Windows and Mac. This skill applies only when Jester's tools (such as
 `list_open_pdfs`, `read_pages`, `merge_pdfs`, `recognize_text`) are already available to you.
 
 ## If Jester's tools aren't available
@@ -42,5 +42,7 @@ anything for Jester, and don't give the person setup commands.
 - An answer saying something "is part of Jester Pro" means this copy is Jester Free and nothing was changed. Tell the
   person once. Upgrading is their choice in Jester. Never pay, open a payment page, or ask for, read or type a licence
   key, and don't suggest workarounds that defeat the licence.
+- Jester PDF has a full Help guide built into the app, free: the ? button or F1, searched as you type, with Show me
+  pointing at the right button. When the person asks how to do something in Jester themselves, point them there.
 - Never ask for, read or type a PDF's password. Opening protected PDFs, adding passwords and signing with a
   certificate happen in Jester's own windows, by the person.
