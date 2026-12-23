@@ -15,7 +15,8 @@ anything for Jester, and don't give the person setup commands.
 
 ## Which tool for which job
 
-- **See what's open:** `list_open_pdfs`, `get_status`, `open_pdf`, `go_to_page`
+- **See what's open:** `list_open_pdfs`, `get_status`, `list_allowed_files` (PDFs in the folders the person allowed),
+  `open_pdf`, `go_to_page`
 - **Read and find:** `get_pdf_info`, `read_pages`, `find_text`, `list_form_fields`, `list_comments`,
   `check_signatures`, `get_page_picture` (for layout questions)
 - **Fill and edit:** `fill_form`, `edit_text` (retype words in place), `replace_text` (everywhere in the PDF)

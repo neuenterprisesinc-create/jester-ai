@@ -11,7 +11,7 @@ words, makes every change one Undo step, and never saves over a PDF until the pe
 
 ## How to work
 
-1. Start with `list_open_pdfs`. If the PDF isn't open, `open_pdf` with its full path (e.g. `C:\Users\…\Documents\lease.pdf`).
+1. Start with `list_open_pdfs`; use the returned document ID in subsequent calls. If the PDF isn't open, use `list_allowed_files` to discover it and `open_pdf` with its full path (e.g. `C:\Users\…\Documents\lease.pdf`).
 2. Read before you change: `get_pdf_info`, then `read_pages` (20 pages a call; it says where to go on) or `find_text`.
    For a scan (`get_pdf_info` reports scanned pages), run `recognize_text` first and work on the searchable copy.
 3. Change the open PDF with the change tools (`edit_text`, `fill_form`, `highlight_text`, `add_note`,
@@ -29,11 +29,7 @@ words, makes every change one Undo step, and never saves over a PDF until the pe
 - Forms: `list_form_fields` for the exact names; `fill_form` with `{ "name": "value" }`, check boxes true/false.
 - Redaction is two steps on purpose: `mark_for_redaction`, then `apply_redactions`, which asks the person.
 - Signing with a certificate and passwords always happen in Jester's own windows; never ask for a password in chat.
-- A tool answering "… is part of Jester Pro" means this copy is Jester Free. Nothing was changed. Tell the person once,
-  with the price from the answer, and ask whether they want to buy it. They buy it themselves: "Buy Jester Pro…" in
-  Jester's Upgrade screen opens the buying page in their browser, and Jester turns Pro on after they pay. Never pay,
-  open a payment page, or ask for, read or type a licence key. If they buy, call `wait_for_pro` (again if it says "not yet"), then
-  retry the tool. If they don't, carry on without it. Don't suggest workarounds that defeat the licence.
+- A tool answering "… is part of Jester Pro" means nothing was changed. Explain that this needs Pro and give the informational feature link if returned. Do not initiate transactions, promote purchases, or handle licence keys. Continue with available operations.
 - `get_status` says whether this copy is Jester Free or Jester Pro.
 - "outside the folders AI apps may use": ask the person to add the folder in Jester → Settings → AI apps, or to open the
   PDF in Jester.
