@@ -34,7 +34,7 @@ in Jester, not things Claude does.
 - **Comment and fill:** highlight, sticky notes, text boxes, drawing and stamps; fill forms and sign with your own
   signature.
 - **Pages:** merge, split, extract, reorder and rotate pages, and compress a PDF.
-- **Scans:** make a scanned PDF searchable with OCR (English for now).
+- **Scans:** make a scanned PDF searchable with OCR (English built in, 51 more languages as free downloads).
 - **Headers and footers:** add page numbers, dates and text to the top or bottom of every page.
 - **Convert:** export to Word, Excel, PowerPoint, text or pictures, and make PDFs from pictures and from Word, Excel,
   CSV or text files.
@@ -60,11 +60,22 @@ signed by Apple yet, so the first time you open it, macOS asks you to allow it i
 - "Merge the invoices open in Jester into one PDF, then make a smaller copy."
 - "This PDF is a scan. Make it searchable, then export it to Word."
 
-## What it sends
+## Privacy Policy
 
-The skill sends nothing anywhere. Jester works on your computer. What Claude reads from a PDF goes to Claude like anything
-else you share in the chat.
+Jester PDF's full privacy policy: https://jesterpdf.com/privacy.html. For this plugin:
 
-Privacy: https://jesterpdf.com/privacy.html · Support: https://jesterpdf.com/support.html
+- **What it collects:** nothing. The skill is text that guides Claude; it has no program, account, analytics or
+  tracking.
+- **How data is used and stored:** the skill stores and sends nothing. Jester works on your computer and doesn't upload
+  your PDFs.
+- **Third-party sharing:** what Claude reads from a PDF through Jester's tools goes to Anthropic as part of your
+  conversation, under Anthropic's terms, like anything else you share with Claude. NeuEnterprises receives nothing from
+  the skill.
+- **Retention:** the skill keeps nothing. How long Claude keeps your conversations is set by your Claude settings and
+  Anthropic's policies.
+- **Contact:** support@jesterpdf.com (NeuEnterprises, Inc.).
 
-The files in this folder are MIT-licensed (see LICENSE). Jester itself is proprietary software.
+Support: https://jesterpdf.com/support.html
+
+The files in this folder are MIT-licensed (see LICENSE), except the Jester PDF name, logo and icon. Jester PDF itself
+is proprietary software.

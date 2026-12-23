@@ -4,12 +4,13 @@
   "name": "NeuEnterprises, Inc.",
   "url": "https://jesterpdf.com/"
  },
+ "description": "The Jester PDF plugin for Claude: work on PDFs with Jester PDF, the PDF editor on your computer.",
  "plugins": [
   {
    "name": "jester-pdf",
    "source": "./",
    "description": "Work on PDFs with Jester PDF on your Windows PC: read, fill, edit, sign, redact, merge, split, OCR and compare.",
-   "version": "0.18.1"
+   "version": "0.21.4"
   }
  ]
 }

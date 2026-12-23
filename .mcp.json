@@ -3,8 +3,12 @@
   "jester": {
    "command": "${LOCALAPPDATA}\\Programs\\jester\\Jester.exe",
    "args": [
-    "--mcp"
-   ]
+    "${LOCALAPPDATA}\\Programs\\jester\\resources\\jester-mcp\\bridge.js"
+   ],
+   "env": {
+    "ELECTRON_RUN_AS_NODE": "1",
+    "JESTER_MCP_SOURCE": "claude"
+   }
   }
  }
 }

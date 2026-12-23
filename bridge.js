@@ -8,7 +8,8 @@
 //   3. For "tools/call" it connects to Jester on this PC through a private pipe that only this Windows user can use,
 //      proves it may (a random token Jester keeps in the user's own settings folder), and passes the call on. If
 //      Jester isn't running, it starts it in the background.
-// It reads no files besides those two JSON files, sends nothing over the internet, and runs no other program than
+// It reads its two JSON settings/catalog files and records bounded, local connection stages (no document data).
+// It sends nothing over the internet and runs no other program than
 // Jester itself. Jester does the PDF work, asks the person before an app may use it, and never saves over a PDF until
 // the person presses Save.
 'use strict';
@@ -17,6 +18,7 @@ const net = require('net');
 const os = require('os');
 const path = require('path');
 const { spawn } = require('child_process');
+const crypto = require('crypto');
 
 const PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const VERSION = '0.17.0';
@@ -32,10 +34,42 @@ function readJson(file) { try { return JSON.parse(fs.readFileSync(file, 'utf8'))
 
 /** Where Jester is usually installed, if mcp.json doesn't say (a fresh install that never turned AI apps on). */
 function defaultExe(env = process.env) {
+  if (process.platform === 'darwin') { const m = '/Applications/Jester PDF.app/Contents/MacOS/Jester PDF'; return fs.existsSync(m) ? m : null; } // 0.19 (J114)
   if (process.platform !== 'win32') return null;
   const p = path.join(env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local'), 'Programs', 'jester', 'Jester.exe');
   return fs.existsSync(p) ? p : null;
 }
+
+/** The installed Windows bridge runs Electron as Node. A background editor launch must run as Electron, not Node. */
+function editorEnvironment(env = process.env) {
+  const clean = { ...env };
+  delete clean.ELECTRON_RUN_AS_NODE;
+  delete clean.JESTER_MCP_SOURCE;
+  delete clean.JESTER_MCP_CLIENT;
+  return clean;
+}
+
+// Diagnostic labels are never used for authorization. Four fixed filenames; no raw client names, request data,
+// paths, document names, tokens, or error messages are recorded. A failed diagnostic write never blocks MCP.
+const HEALTH_STAGES = new Set(['started', 'discovery_fallback', 'initialized', 'catalog', 'pipe_authenticated', 'tool_completed', 'tool_error', 'pipe_access_denied', 'pipe_refused', 'editor_unavailable', 'editor_launch_failed', 'editor_timeout', 'editor_disconnected', 'disabled']);
+const HEALTH_CLIENTS = new Set(['chatgpt', 'claude', 'other', 'unidentified']);
+function healthClient(name, source) {
+  if (/chatgpt|codex|openai/i.test(name || '')) return 'chatgpt';
+  if (/claude/i.test(name || '')) return 'claude';
+  return HEALTH_CLIENTS.has(source) ? source : name ? 'other' : 'unidentified';
+}
+function recordHealth(dir, client, stage, version) {
+  if (!HEALTH_CLIENTS.has(client) || !HEALTH_STAGES.has(stage)) return;
+  const target = path.join(dir, 'mcp-health-' + client + '.json');
+  const tmp = target + '.' + crypto.randomBytes(6).toString('hex') + '.tmp';
+  try {
+    // Only record for an existing profile; never create folders or follow an arbitrary client-supplied path.
+    const data = { client, stage, at: new Date().toISOString(), version: typeof version === 'string' && /^\d+\.\d+\.\d+(?:[-+][a-z0-9.-]{1,40})?$/i.test(version) ? version : 'unknown' };
+    fs.writeFileSync(tmp, JSON.stringify(data), { mode: 0o600, flag: 'wx' });
+    fs.renameSync(tmp, target);
+  } catch (_) { try { fs.unlinkSync(tmp); } catch (_) {} }
+}
+const pipeDenied = e => e && (e.code === 'EACCES' || e.code === 'EPERM');
 
 /**
  * The bridge. opts: { input, output (streams), dir (settings folder), tools, instructions (fallback list),
@@ -49,7 +83,14 @@ function runBridge(opts = {}) {
   const info = () => readJson(path.join(dir, 'mcp.json')) || {};
   const catalog = () => { const i = info(); return Array.isArray(i.tools) && i.tools.length ? i : fallback; };
   let clientInfo = { name: 'an AI app', version: '' };
-  let jester = null; // { sock, pending: Map(id → resolve), ready: Promise }
+  const source = process.env.JESTER_MCP_SOURCE;
+  let healthIdentity = healthClient('', source);
+  const health = stage => recordHealth(dir, healthIdentity, stage, catalog().version);
+  health('started');
+  let jester = null, connecting = null; // share a pending connection attempt; never replay a tool call
+  // ChatGPT/Codex need only read-only licence status; keep the compatibility entitlement wait tool off their tool list.
+  const openAIClient = () => process.env.JESTER_MCP_CLIENT === 'chatgpt' || /chatgpt|codex|openai/i.test(clientInfo.name);
+  const availableTools = () => catalog().tools.filter(t => !openAIClient() || t.name !== 'wait_for_pro');
   const send = (msg) => output.write(JSON.stringify(msg) + '\n');
   const reply = (id, result) => send({ jsonrpc: '2.0', id, result });
   const fail = (id, code, message) => send({ jsonrpc: '2.0', id, error: { code, message } });
@@ -66,7 +107,7 @@ function runBridge(opts = {}) {
       sock.on('error', (e) => { clearTimeout(t); if (!welcomed) reject(e); else drop(); });
       sock.on('close', () => { clearTimeout(t); if (!welcomed) reject(new Error('closed')); drop(); });
       const drop = () => {
-        if (jester && jester.sock === sock) jester = null;
+        if (jester && jester.sock === sock) { jester = null; if (pending.size) health('editor_disconnected'); }
         for (const [id, r] of pending) { pending.delete(id); r({ jsonrpc: '2.0', id, result: { content: [{ type: 'text', text: 'Jester closed before it answered. Nothing more was done; the person can check Jester.' }], isError: true } }); }
       };
       sock.on('data', (d) => {
@@ -78,7 +119,7 @@ function runBridge(opts = {}) {
           let m; try { m = JSON.parse(line); } catch (_) { continue; }
           if (!welcomed) {
             clearTimeout(t);
-            if (m.jester === 'welcome') { welcomed = true; resolve({ sock, pending }); } else { sock.destroy(); reject(Object.assign(new Error(m.error || 'refused'), { refused: true, text: m.error })); }
+            if (m.jester === 'welcome') { welcomed = true; health('pipe_authenticated'); resolve({ sock, pending }); } else { sock.destroy(); reject(Object.assign(new Error(m.error || 'refused'), { refused: true, text: m.error })); }
             continue;
           }
           const r = pending.get(m.id);
@@ -90,26 +131,38 @@ function runBridge(opts = {}) {
   }
 
   /** Connect to Jester, starting it in the background if it isn't running (up to about 40 s). */
-  async function connect() {
-    if (jester) return jester;
+  function connect() {
+    if (jester) return Promise.resolve(jester);
+    if (!connecting) connecting = connectEditor().finally(() => { connecting = null; });
+    return connecting;
+  }
+  async function connectEditor() {
     let i = info();
-    if (i.enabled === false) throw Object.assign(new Error('off'), { text: OFF });
-    try { jester = await connectOnce(i); return jester; } catch (e) { if (e.refused) throw e; }
+    if (i.enabled === false) throw connectionError('disabled', OFF);
+    try { jester = await connectOnce(i); return jester; } catch (e) { checkConnectionError(e); }
     const exe = i.exe || defaultExe();
-    if (!exe && !opts.startJester) throw Object.assign(new Error('no jester'), { text: 'Jester isn’t running and couldn’t be found on this PC. Install Jester for Windows (free), open it, and turn on Settings → AI apps.' });
-    const started = opts.startJester ? opts.startJester(i) : spawn(exe, [...(i.args || []), '--background'], { detached: true, stdio: 'ignore', windowsHide: false });
+    if (!exe && !opts.startJester) throw connectionError('editor_unavailable', 'Jester isn’t running and couldn’t be found on this PC. Open Jester and check Settings → AI apps.');
+    const started = opts.startJester ? opts.startJester(i) : spawn(exe, [...(i.args || []), '--background'], { detached: true, stdio: 'ignore', windowsHide: false, env: editorEnvironment() });
+    let launchFailed = false;
+    if (started && started.once) started.once('error', () => { launchFailed = true; });
     if (started && started.unref) started.unref();
     const until = Date.now() + (opts.connectTimeout || 40000);
     while (Date.now() < until) {
       await new Promise((r) => setTimeout(r, 400));
       i = info();
       // the Jester just started says AI apps are off (its new mcp.json has no token): say so now, not after 40 s
-      if (i.enabled === false && !i.token) throw Object.assign(new Error('off'), { text: OFF });
-      try { jester = await connectOnce(i); return jester; } catch (e) { if (e.refused) throw e; }
+      if (launchFailed) throw connectionError('editor_launch_failed', 'Jester could not start. Open it manually and check Settings → AI apps.');
+      if (i.enabled === false && !i.token) throw connectionError('disabled', OFF);
+      try { jester = await connectOnce(i); return jester; } catch (e) { checkConnectionError(e); }
     }
-    throw Object.assign(new Error('timeout'), { text: 'Jester didn’t start in time. Ask the person to open Jester, then try again.' });
+    throw connectionError('editor_timeout', 'Jester didn’t start in time. Ask the person to open Jester, then try again.');
   }
 
+  function connectionError(stage, text) { health(stage); return Object.assign(new Error(stage), { text }); }
+  function checkConnectionError(e) {
+    if (pipeDenied(e)) throw connectionError('pipe_access_denied', 'The AI app was denied access to Jester’s local connection. Check Settings → AI apps in Jester and restart the AI app. Do not change security settings.');
+    if (e.refused) { health('pipe_refused'); throw e; }
+  }
   const OFF = 'AI apps are turned off in Jester. Ask the person to open Jester → Settings → AI apps and turn on “Let AI apps use Jester”.';
   let seq = 1;
   async function callTool(id, params) {
@@ -122,7 +175,8 @@ function runBridge(opts = {}) {
       inflight.set(id, fwd);
     });
     inflight.delete(id);
-    if (answer.error) return fail(id, answer.error.code || -32603, answer.error.message || 'Jester had a problem.');
+    if (answer.error) { health('tool_error'); return fail(id, answer.error.code || -32603, answer.error.message || 'Jester had a problem.'); }
+    health(answer.result?.isError ? 'tool_error' : 'tool_completed');
     reply(id, answer.result);
   }
   const inflight = new Map(); // the app's request id → the id sent to Jester (for cancelling)
@@ -133,7 +187,10 @@ function runBridge(opts = {}) {
     if (method === 'initialize') {
       const asked = params && params.protocolVersion;
       clientInfo = (params && params.clientInfo && typeof params.clientInfo.name === 'string') ? { name: String(params.clientInfo.name).slice(0, 80), version: String(params.clientInfo.version || '').slice(0, 40) } : clientInfo;
-      return reply(id, { protocolVersion: PROTOCOLS.includes(asked) ? asked : PROTOCOLS[0], capabilities: { tools: { listChanged: false } }, serverInfo: { name: 'jester', title: 'Jester PDF', version: VERSION }, instructions: catalog().instructions || '' });
+      if (process.env.JESTER_MCP_CLIENT === 'chatgpt') clientInfo = { name: 'ChatGPT', version: clientInfo.version };
+      healthIdentity = healthClient(clientInfo.name, source);
+      health('initialized');
+      return reply(id, { protocolVersion: PROTOCOLS.includes(asked) ? asked : PROTOCOLS[0], capabilities: { tools: { listChanged: false } }, serverInfo: { name: 'jester', title: 'Jester PDF', version: catalog().version || VERSION }, instructions: catalog().instructions || '' });
     }
     if (method === 'notifications/initialized' || method === 'initialized') return;
     if (method === 'notifications/cancelled') {
@@ -143,13 +200,15 @@ function runBridge(opts = {}) {
     }
     if (id === undefined) return; // other notifications
     if (method === 'ping') return reply(id, {});
-    if (method === 'tools/list') return reply(id, { tools: catalog().tools });
+    if (method === 'tools/list') { health('catalog'); return reply(id, { tools: availableTools() }); }
+    // Modern clients may try discovery first; keep the error correlated so they can fall back to initialize.
+    if (method === 'server/discover') { health('discovery_fallback'); return fail(id, -32601, 'Method not found: server/discover'); }
     if (method === 'resources/list') return reply(id, { resources: [] });
     if (method === 'prompts/list') return reply(id, { prompts: [] });
     if (method === 'tools/call') {
       if (!params || typeof params.name !== 'string') return fail(id, -32602, 'tools/call needs a tool name.');
-      if (!catalog().tools.some((t) => t.name === params.name)) return fail(id, -32602, `Unknown tool: ${params.name}`);
-      callTool(id, { name: params.name, arguments: params.arguments || {} });
+      if (!availableTools().some((t) => t.name === params.name)) return fail(id, -32602, `Unknown tool: ${params.name}`);
+      callTool(id, { name: params.name, arguments: params.arguments == null ? {} : params.arguments });
       return;
     }
     fail(id, -32601, `Method not found: ${method}`);
@@ -172,5 +231,5 @@ function runBridge(opts = {}) {
   return { handle };
 }
 
-module.exports = { runBridge, settingsDir, defaultExe, PROTOCOLS, VERSION };
+module.exports = { runBridge, settingsDir, defaultExe, editorEnvironment, healthClient, recordHealth, HEALTH_STAGES, PROTOCOLS, VERSION };
 if (require.main === module) runBridge({ onEnd: () => process.exit(0) });
